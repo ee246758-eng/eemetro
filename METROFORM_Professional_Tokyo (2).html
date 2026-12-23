@@ -1,0 +1,253 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no"><title>METROFORM · Professional Metro Management</title><meta name="description" content="Tokyo real-map metro construction and management simulation">
+<style>
+:root{--ink:#17252c;--muted:#718087;--paper:#f2f3ed;--panel:#fffefa;--line:#d9ded8;--accent:#ef654d;--teal:#187f78}*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:var(--paper);font-family:Inter,system-ui,"Noto Sans SC",sans-serif;color:var(--ink)}button,input{font:inherit}button{border:0;border-radius:9px;padding:9px 11px;background:#edf0eb;color:var(--ink);font-weight:650;cursor:pointer}button:disabled{opacity:.4}#app{height:100%;display:grid;grid-template-rows:54px 1fr 62px}header,footer{background:var(--panel);display:flex;align-items:center;justify-content:space-between;padding:0 14px;gap:10px;z-index:3}header{border-bottom:1px solid var(--line)}footer{border-top:1px solid var(--line)}.brand{font-weight:900;letter-spacing:1.5px;font-size:14px}.brand span{color:var(--accent)}.topstats,.actions,.resources{display:flex;align-items:center;gap:12px}.topstats{font-size:11px;color:var(--muted)}.topstats b{display:block;color:var(--ink);font-size:14px}main{min-height:0;display:grid;grid-template-columns:205px 1fr 220px}aside{overflow:auto;background:#fffefaef;padding:12px;z-index:2}.left{border-right:1px solid var(--line)}.right{border-left:1px solid var(--line)}h3{font-size:10px;letter-spacing:1.2px;color:#85918d;margin:3px 0 9px}.panel{padding-bottom:12px;margin-bottom:12px;border-bottom:1px solid var(--line)}.tool{display:block;width:100%;text-align:left;margin:4px 0}.tool.active,.dark{background:#20343b;color:white}.primary{background:var(--accent);color:white}.hint,.mini{font-size:10px;line-height:1.5;color:var(--muted)}.hint{margin:7px 0}.lineitem{display:flex;align-items:center;gap:7px;padding:6px 4px;font-size:11px}.swatch{width:18px;height:4px;border-radius:4px}.lineitem button{margin-left:auto;padding:3px 7px}#world{position:relative;min-width:0;min-height:0;background:#e7e9e4}#map{width:100%;height:100%}.maplabel{position:absolute;top:10px;left:12px;background:#fffefaed;border-radius:7px;padding:6px 9px;font-size:10px;letter-spacing:1px;pointer-events:none}.maphelp{position:absolute;bottom:12px;left:12px;max-width:75%;background:#fffefaea;border:1px solid #d8ded7;border-radius:8px;padding:7px 10px;font-size:10px;color:#596761;pointer-events:none}.mapsearch{position:absolute;top:10px;right:12px;display:flex;gap:5px;z-index:1;align-items:center}.mapsearch .modebtn{padding:8px 10px}.modebtn.active{background:#20343b;color:white}.mapsearch input{width:min(230px,42vw);border:1px solid #cbd2cc;border-radius:8px;padding:8px 10px;background:#fffefa}.statrow{display:flex;justify-content:space-between;font-size:11px;margin:8px 0;color:var(--muted)}.statrow b{color:var(--ink)}.stationcard{background:#f2f4ef;padding:9px;border-radius:9px;font-size:11px;line-height:1.6}.resource{font-size:10px;color:var(--muted)}.resource b{display:block;font-size:15px;color:var(--ink)}#toast{position:absolute;top:55px;left:50%;transform:translateX(-50%);background:#20343b;color:white;padding:8px 13px;border-radius:8px;font-size:11px;opacity:0;transition:.2s;z-index:8;pointer-events:none}.modal{position:absolute;inset:0;background:#14232999;display:flex;align-items:center;justify-content:center;z-index:10;padding:15px}.dialog{width:min(430px,100%);background:white;border-radius:16px;padding:20px;box-shadow:0 15px 60px #0003}.dialog h2{font-size:19px;margin:0 0 8px}.dialog p{font-size:12px;line-height:1.6;color:var(--muted)}.dialog input{width:100%;padding:11px;border:1px solid #ccd4ce;border-radius:8px;margin:8px 0}.dialog .row{display:flex;gap:8px}.dialog .row button{flex:1}.smalllink{font-size:11px;color:#187f78}.hidden{display:none!important}.speed.active{background:#20343b;color:white}
+@media(max-width:850px){main{grid-template-columns:145px 1fr}.right{display:none}aside{padding:10px 8px}.topstats{gap:7px}.topstats .hide{display:none}footer{padding:7px 9px}.resources{gap:9px}.actions{gap:4px}button{font-size:10px;padding:8px}}
+@media(max-width:520px){main{grid-template-columns:112px 1fr}.brand{font-size:11px}.topstats{font-size:9px}.topstats b{font-size:11px}.left{padding:8px 5px}.tool{font-size:10px;padding:7px 5px}.resources{gap:6px}.resource{font-size:9px}.resource b{font-size:12px}.mapsearch input{width:38vw}}
+
+.statrow b{font-variant-numeric:tabular-nums}.lineitem{cursor:pointer;border-radius:7px}.lineitem.selected{background:#e9eee8}.lineitem .swatch{flex:none}.lineitem span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.right{min-width:0}.left{min-width:0}.panel input{accent-color:var(--teal)}.station-dot{transition:transform .12s}.station-dot.selected{transform:scale(1.35);border-color:var(--accent)!important}.tool:focus-visible,button:focus-visible{outline:2px solid var(--teal);outline-offset:2px}
+@media(max-width:850px){main{grid-template-columns:160px 1fr 185px}.right{display:block}.topstats .hide{display:none}}
+@media(max-width:700px){main{grid-template-columns:132px 1fr}.right{display:none}}
+</style><link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin=""/><link href="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.css" rel="stylesheet"/>
+<style>
+#map3d .maplibregl-canvas{outline:none}.leaflet-container{font-family:inherit;background:#e7e9e4}
+.leaflet-control-attribution{font-size:9px!important}
+.leaflet-control-zoom a{color:#17252c!important}
+.station-dot{background:#fff;border:2.5px solid #17252c;border-radius:50%;width:15px;height:15px;box-shadow:0 1px 4px #0005}
+.train-dot{background:#ef654d;border:2px solid white;border-radius:50%;width:12px;height:12px;box-shadow:0 1px 4px #0007}
+</style>
+</head><body>
+<div id="app"><header><div class="brand"><span>●</span> METROFORM <small style="font-weight:500;color:#89958e"> / TOKYO NETWORK</small></div><div class="topstats"><div>运营时间<b id="clock">00:00</b></div><div>已运送<b id="delivered">0</b></div><div class="hide">车站<b id="stationCountTop">0</b></div><div class="hide">线路<b id="lineCountTop">0</b></div><div class="hide">运行列车<b id="runningTop">0</b></div></div><div class="actions"><button id="settingsBtn" title="地图设置">⚙ 设置</button><button id="pauseBtn">Ⅱ 暂停</button><button class="speed active" data-speed="1">1×</button><button class="speed" data-speed="2">2×</button><button class="speed" data-speed="3">3×</button><button class="speed" data-speed="5">5×</button></div></header>
+<main><aside class="left"><div class="panel"><h3>建设工具 / BUILD</h3><button class="tool active" data-tool="select">↖ 选择 / 检视</button><button class="tool" data-tool="station">● 放置车站</button><button class="tool" data-tool="line">╱ 建设线路</button><button class="tool" data-tool="erase">⌫ 删除车站</button><button class="tool" data-tool="move">✥ 移动车站</button><p class="hint" id="toolHint">点击「新建线路」，再点击东京地图上的陆地位置逐个放置车站。所有站点均为圆点。</p></div>
+<div class="panel"><h3>铁路网络 / LINES</h3><button class="primary" id="newLine" style="width:100%">＋ 新建线路</button><div id="lineList" class="mini" style="margin-top:8px">尚未建设线路</div><div class="hint">选中线路可编辑名称、颜色及运营状态。</div></div>
+<div class="panel"><h3>运营 / OPERATIONS</h3><button class="tool" id="buyTrain">＋ 购买列车 <small>$80</small></button><button class="tool" id="addCar">＋ 增加车厢 <small>$45</small></button><button class="tool" id="dispatchBtn">▶ 投入 / 暂停运营</button><label class="mini">发车间隔（模拟分钟） <input id="headway" type="number" min="2" max="30" value="6" style="width:55px"></label><p class="hint">连接至少两个车站后，可在线路上配置列车。列车会自动往返运行。</p></div>
+<div class="panel"><h3>地图 / MAP</h3><button class="tool" id="roadBtn">OSM 地图</button><button class="tool" id="satBtn">卫星影像（需 MapTiler）</button><button class="tool" id="terrainBtn">地形图层（需 MapTiler）</button><button class="tool" id="railBtn">铁路地图图层</button><button class="tool" id="locBtn">◎ 定位当前位置</button><p class="hint">仅限东京区域。地图需要 MapTiler API Key。</p></div></aside>
+<section id="world"><div id="map"></div><div id="map3d" style="position:absolute;inset:0;display:none"></div><div class="maplabel">METROFORM / REAL-WORLD NETWORK</div><div class="mapsearch"><button id="mode2d" class="modebtn active">2D</button><button id="mode3d" class="modebtn" title="需要额外 3D 地图引擎">3D</button><input id="placeSearch" placeholder="搜索东京地点"><button id="searchBtn">搜索</button></div><div class="maphelp" id="mapHelp">点击「新建线路」，然后点击地图上的陆地即可逐个放置线路车站。</div><div id="toast"></div></section>
+<aside class="right"><div class="panel"><h3 id="detailTitle">城市概况 / NETWORK</h3><div class="statrow"><span>车站数量</span><b id="stationCount">0</b></div><div class="statrow"><span>线路数量</span><b id="lineCount">0</b></div><div class="statrow"><span>列车数量</span><b id="trainCount">0</b></div><div class="statrow"><span>运行列车</span><b id="runningCount">0</b></div><div class="statrow"><span>候车乘客</span><b id="waitingCount">0</b></div><div class="statrow"><span>已完成旅程</span><b id="deliveredSide">0</b></div><div class="statrow"><span>累计收入</span><b id="income">$0</b></div><div class="statrow"><span>累计支出</span><b id="expenses">$0</b></div><div class="statrow"><span>城市满意度</span><b id="satisfaction">50%</b></div></div><div class="panel"><h3>站点信息 / STATION</h3><div class="stationcard" id="stationInfo">点击地图上的圆点车站查看信息。</div><button id="renameStation" class="tool" disabled>✎ 重命名车站</button><button id="deleteStation" class="tool" disabled>删除所选车站</button><button id="upgradeStation" class="tool" disabled>升级车站 $120</button><div class="panel"><h3>存档 / SAVE</h3><button class="tool" id="saveBtn">保存游戏</button><button class="tool" id="loadBtn">读取存档</button><button class="tool" id="exportBtn">导出 JSON</button><button class="tool" id="importBtn">导入 JSON</button></div></div><div class="panel"><h3>建设提示 / ADVISORY</h3><p class="hint" id="advisory">参考 NIMBY Rails：在真实地图上选址，逐站连接，逐步扩展铁路网络。</p></div></aside></main>
+<footer><div class="resources"><div class="resource">资金<b id="money">$500</b></div><div class="resource">声望<b id="score">0</b></div><div class="resource">列车<b id="fleet">0</b></div><div class="resource">线路<b id="lineCountBottom">0</b></div></div><div class="actions"><button id="centerBtn">◎ 居中</button><button id="clearBtn">清空网络</button><button class="dark" id="centerBtn2">地图中心</button></div></footer></div>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script><script src="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.js"></script>
+<script>
+(()=>{'use strict';
+const $=id=>document.getElementById(id);
+const colors=['#e6533d','#18877d','#526fc1','#c58b25','#8b65aa','#4f8b50','#c65b8c'];
+let map=null,map3d=null,map3dReady=false,stations=[],lines=[],trains=[],money=500,score=0,delivered=0,elapsed=0,paused=false,speed=1,tool='select',selected=null,selectedLine=null,selectedTrain=null,activeLine=null,serial=0,last=performance.now(),mapReady=false,waitingTotal=0,totalIncome=0,totalExpenses=0,satisfaction=50,spawnClock=0,uiClock=0,dayClock=0;
+function toast(s){$('toast').textContent=s;$('toast').style.opacity=1;clearTimeout(toast.t);toast.t=setTimeout(()=>$('toast').style.opacity=0,2100)}
+function update(){
+ $('clock').textContent=String(Math.floor(elapsed/60)).padStart(2,'0')+':'+String(Math.floor(elapsed%60)).padStart(2,'0');
+ $('delivered').textContent=delivered;$('deliveredSide').textContent=delivered;
+ $('money').textContent='$'+Math.floor(money);$('score').textContent=score;$('fleet').textContent=trains.length;
+ $('trainCount').textContent=trains.length;$('stationCount').textContent=stations.length;$('stationCountTop').textContent=stations.length;
+ $('lineCount').textContent=lines.length;$('lineCountBottom').textContent=lines.length;$('lineCountTop').textContent=lines.length;
+ const running=trains.filter(t=>t.running).length;$('runningCount').textContent=running;$('runningTop').textContent=running;
+ waitingTotal=stations.reduce((n,s)=>n+s.waiting.length,0);$('waitingCount').textContent=waitingTotal;
+ $('income').textContent='$'+Math.floor(totalIncome);$('expenses').textContent='$'+Math.floor(totalExpenses);$('satisfaction').textContent=Math.round(satisfaction)+'%';
+ sync3D();
+ $('lineList').innerHTML=lines.length?lines.map(l=>`<div class="lineitem ${selectedLine===l.id?'selected':''}" data-line-id="${l.id}"><i class="swatch" style="background:${l.color}"></i><span>${l.name} · ${l.stops.length}站 · ${trains.filter(t=>t.line===l).length}车</span></div>`).join(''):'尚未建设线路';
+ document.querySelectorAll('[data-line-id]').forEach(b=>b.onclick=()=>{const l=lines.find(x=>x.id===+b.dataset.lineId);if(l){selectedLine=l.id;selected=null;selectedTrain=null;showLine(l);update()}});
+ const s=stations.find(x=>x.id===selected);$('renameStation').disabled=!s;$('deleteStation').disabled=!s;$('upgradeStation').disabled=!s||money<120;
+ $('buyTrain').disabled=money<80||!lines.some(l=>l.stops.length>1);$('addCar').disabled=money<45||!trains.length;
+ $('dispatchBtn').disabled=!trains.length;$('dispatchBtn').textContent=trains.some(t=>t.running)?'Ⅱ 暂停所选线路列车':'▶ 恢复列车运营';
+}
+function showLine(l){$('detailTitle').textContent='线路详情 / LINE';$('stationInfo').innerHTML=`<b>${l.name}</b><br>颜色：<input id="lineColor" type="color" value="${l.color}" style="width:40px;height:24px;vertical-align:middle"><br>车站：${l.stops.map(id=>stations.find(s=>s.id===id)?.name||'').join(' → ')||'暂无'}<br>线路长度：${lineLength(l).toFixed(1)} km<br>列车：${trains.filter(t=>t.line===l).length}<br>运营状态：${trains.some(t=>t.line===l&&t.running)?'运营中':'暂停'}<br>发车间隔：${$('headway').value} 分钟<br>追踪冲突检测：已启用`;const c=$('lineColor');if(c)c.onchange=()=>{l.color=c.value;redrawLine(l);trains.filter(t=>t.line===l).forEach(t=>t.marker.setStyle({fillColor:l.color}));update()};$('advisory').textContent='可继续建设站点，或调整线路名称、颜色及运营列车。'}
+function lineLength(l){let d=0;for(let i=1;i<l.stops.length;i++){const a=stations.find(s=>s.id===l.stops[i-1]),b=stations.find(s=>s.id===l.stops[i]);if(a&&b)d+=map.distance([a.pos.lat,a.pos.lng],[b.pos.lat,b.pos.lng])/1000}return d}
+
+function info(s){
+ $('detailTitle').textContent=s?'车站详情 / STATION':'城市概况 / NETWORK';
+ if(!s){$('stationInfo').textContent='点击地图上的圆点车站查看信息。';return}
+ $('stationInfo').innerHTML=`<b>${s.name}</b><br>编号：${s.id}<br>坐标：${s.pos.lat.toFixed(5)}, ${s.pos.lng.toFixed(5)}<br>连接线路：${lines.filter(l=>l.stops.includes(s.id)).map(l=>l.name).join('、')||'暂无'}<br>候车乘客：${s.waiting.length}<br>车站等级：${s.level}<br>容量：${s.capacity}<br>今日进站：${s.boarded} · 出站：${s.alighted}`;
+}
+function makeStation(pos){
+ if(!insideTokyo(pos)){toast('只能在东京范围内放置车站');return}
+ if(stations.some(s=>map.distance([s.pos.lat,s.pos.lng],[pos.lat,pos.lng])<120)){toast('附近已有车站，请选择相距更远的位置');return}
+ const id=++serial,s={id,name:'车站 '+id,pos:{lat:pos.lat,lng:pos.lng},waiting:[],capacity:80,level:1,marker:null,boarded:0,alighted:0};
+ s.marker=L.circleMarker([pos.lat,pos.lng],{radius:7,color:'#17252c',weight:2.5,fillColor:'#fff',fillOpacity:1}).addTo(map);
+ s.marker.bindTooltip(s.name);s.marker.on('click',()=>stationClick(s));stations.push(s);selected=id;info(s);update();toast('已放置 '+s.name);
+}
+function stationClick(s){
+ if(tool==='erase'){deleteStation(s);return}
+ if(tool==='line'){
+  if(!activeLine){toast('请先点击「新建线路」');return}
+  if(activeLine.stops.includes(s.id)){toast('该站已在线路中');return}
+  activeLine.stops.push(s.id);redrawLine(activeLine);selected=s.id;info(s);update();return;
+ }
+ selected=s.id;selectedLine=null;selectedTrain=null;info(s);update();
+}
+function redrawLine(l){
+ if(l.poly)map.removeLayer(l.poly);
+ const pts=l.stops.map(id=>stations.find(s=>s.id===id)).filter(Boolean).map(s=>[s.pos.lat,s.pos.lng]);
+ if(pts.length>1)l.poly=L.polyline(pts,{color:l.color,weight:5,opacity:.95,lineCap:'round',lineJoin:'round'}).addTo(map);
+}
+function newLine(){
+ const l={id:Date.now()+Math.random(),name:'线路 '+(lines.length+1),color:colors[lines.length%colors.length],stops:[],poly:null};
+ lines.push(l);activeLine=l;selectedLine=l.id;const nm=prompt('线路名称',l.name);if(nm&&nm.trim())l.name=nm.trim();setTool('line');update();toast('已创建 '+l.name+'：点击东京地图上的陆地即可放置站点');
+}
+function removeLine(id){
+ const l=lines.find(x=>x.id===id);if(!l)return;if(l.poly)map.removeLayer(l.poly);
+ trains=trains.filter(t=>{if(t.line===l){map.removeLayer(t.marker);return false}return true});
+ lines=lines.filter(x=>x!==l);if(activeLine===l)activeLine=null;update();
+}
+function deleteStation(s){
+ lines.slice().forEach(l=>{if(l.stops.includes(s.id)){l.stops=l.stops.filter(x=>x!==s.id);redrawLine(l);if(l.stops.length<2){trains=trains.filter(t=>{if(t.line===l){map.removeLayer(t.marker);return false}return true})}}});
+ map.removeLayer(s.marker);stations=stations.filter(x=>x!==s);selected=null;info(null);update();toast('车站已删除');
+}
+function setTool(t){
+ tool=t;document.querySelectorAll('[data-tool]').forEach(b=>b.classList.toggle('active',b.dataset.tool===t));
+ const hints={select:'点击圆点车站查看详情，点击线路查看线路信息。',station:'点击地图上的位置放置新车站。',line:'线路建设中：点击地图上的位置创建/连接车站，继续点击延伸线路。',erase:'点击圆点车站删除车站及其线路连接。',move:'点击车站后，再点击地图新位置移动该车站。'};
+ $('toolHint').textContent=hints[t];$('mapHelp').textContent=hints[t];
+}
+let baseLayer=null,mapStyle='streets',mapMode='2d';
+const TOKYO_BOUNDS=[[35.48,139.35],[35.90,140.05]];
+function setBaseMap(style){
+ const key=localStorage.getItem('metroform_maptiler_key')||'';
+ if(!key){toast('请先点击「设置 MapTiler API Key」输入密钥');return false}
+ if(baseLayer)map.removeLayer(baseLayer);
+ const styleId=style==='satellite'?'satellite-v2':style==='terrain'?'outdoor-v2':style==='rail'?'dataviz-v2':'streets-v2';
+ const ext=style==='satellite'?'jpg':'png';
+ baseLayer=L.tileLayer(`https://api.maptiler.com/maps/${styleId}/{z}/{x}/{y}.${ext}?key=${encodeURIComponent(key)}`,{
+  tileSize:512,zoomOffset:-1,minZoom:1,maxZoom:20,
+  attribution:'&copy; <a href="https://www.maptiler.com/copyright/" target="_blank">MapTiler</a> &copy; <a href="https://www.openstreetmap.org/copyright" target="_blank">OpenStreetMap</a> contributors'
+ }).addTo(map);
+ mapStyle=style;
+ baseLayer.on('tileerror',()=>toast('地图加载失败：请检查 API Key、网络或 MapTiler 额度'));
+ toast(style==='satellite'?'已切换卫星影像':'已切换街道地图');
+ return true;
+}
+function configureMapKey(){
+ const old=localStorage.getItem('metroform_maptiler_key')||'';
+ const key=prompt('请输入 MapTiler API Key。获取地址：https://cloud.maptiler.com/account/keys/\n密钥仅保存在本机浏览器。',old);
+ if(key===null)return;
+ if(!key.trim()){localStorage.removeItem('metroform_maptiler_key');toast('已清除 API Key');return}
+ localStorage.setItem('metroform_maptiler_key',key.trim());
+ setBaseMap(mapStyle);
+}
+function insideTokyo(p){return p.lat>=TOKYO_BOUNDS[0][0]&&p.lat<=TOKYO_BOUNDS[1][0]&&p.lng>=TOKYO_BOUNDS[0][1]&&p.lng<=TOKYO_BOUNDS[1][1]}
+function syncTrainMarker(t){if(!t||!t.marker)return;const l=t.line,a=stations.find(s=>s.id===l.stops[t.index]);if(a)t.marker.setLatLng([a.pos.lat,a.pos.lng])}
+function shortestPassengerRoute(originId,destId){
+ if(originId===destId)return null;
+ const states=new Map(),dist=new Map(),prev=new Map(),open=new Set();
+ const startKey=originId+'|start';states.set(startKey,{stationId:originId,lineId:null});dist.set(startKey,0);open.add(startKey);
+ let goalKey=null,goalCost=Infinity;
+ while(open.size){let u=null,best=Infinity;for(const key of open){const d=dist.get(key)??Infinity;if(d<best){best=d;u=key}}if(u===null||best>=goalCost)break;open.delete(u);const state=states.get(u);if(state.stationId===destId){goalKey=u;goalCost=best;continue}
+  for(const l of lines){const idx=l.stops.indexOf(state.stationId);if(idx<0||l.stops.length<2)continue;for(const v of [l.stops[idx-1],l.stops[idx+1]]){if(v==null)continue;const a=stations.find(x=>x.id===state.stationId),b=stations.find(x=>x.id===v);if(!a||!b)continue;const km=map.distance([a.pos.lat,a.pos.lng],[b.pos.lat,b.pos.lng])/1000;const active=trains.filter(t=>t.line===l&&t.running).length;const wait=active?Math.max(1,Number($('headway').value||6))/2:18;const congestion=1+(a.waiting.length+b.waiting.length)/Math.max(40,a.capacity+b.capacity);const transfer=state.lineId&&state.lineId!==l.id?12:0;const cost=km*1.8+wait+congestion*2+transfer;const nd=best+cost,key=v+'|'+l.id;if(nd<(dist.get(key)??Infinity)){states.set(key,{stationId:v,lineId:l.id});dist.set(key,nd);prev.set(key,{fromKey:u,edge:{from:state.stationId,to:v,lineId:l.id}});open.add(key)}}}
+ }
+ if(!goalKey)return null;const path=[];let cur=goalKey;while(cur!==startKey){const p=prev.get(cur);if(!p)return null;path.unshift(p.edge);cur=p.fromKey}return path;
+}
+function makePassenger(origin,dest){const path=shortestPassengerRoute(origin.id,dest.id);if(!path||!path.length)return null;return {dest:dest.id,origin:origin.id,created:elapsed,path,leg:0};}
+function passengerNextEdge(p){return p.path&&p.path[p.leg]||null}
+function trainCanBoard(p,t){const e=passengerNextEdge(p);return !!e&&e.lineId===t.line.id&&e.from===t.line.stops[t.index]&&e.to===t.line.stops[t.index+t.dir]}
+function segmentOccupied(t,nextIndex){return trains.some(o=>o!==t&&o.running&&o.line===t.line&&((o.index===t.index&&o.dir===t.dir&&o.progress>t.progress&&o.progress-t.progress<0.28)||(o.index===nextIndex&&o.dir===-t.dir&&o.progress>0.15)));}
+function map3dKey(){return localStorage.getItem('metroform_maptiler_key')||''}
+function map3dFeatureData(){
+ const features=[];
+ for(const s of stations)features.push({type:'Feature',geometry:{type:'Point',coordinates:[s.pos.lng,s.pos.lat]},properties:{id:'s'+s.id,name:s.name,kind:'station'}});
+ for(const l of lines){const pts=l.stops.map(id=>stations.find(s=>s.id===id)).filter(Boolean).map(s=>[s.pos.lng,s.pos.lat]);if(pts.length>1)features.push({type:'Feature',geometry:{type:'LineString',coordinates:pts},properties:{id:'l'+l.id,color:l.color,kind:'line'}})}
+ for(const t of trains){const a=stations.find(x=>x.id===t.line.stops[t.index]),b=stations.find(x=>x.id===t.line.stops[t.index+t.dir]);if(a){const f=b?Math.max(0,Math.min(1,t.progress)):0;features.push({type:'Feature',geometry:{type:'Point',coordinates:[a.pos.lng+(b.pos.lng-a.pos.lng)*f,a.pos.lat+(b.pos.lat-a.pos.lat)*f]},properties:{id:'t'+t.id,color:t.line.color,kind:'train'}})}}
+ return {type:'FeatureCollection',features};
+}
+function sync3D(){if(!map3dReady)return;const src=map3d.getSource('network');if(src)src.setData(map3dFeatureData())}
+function enable3D(){
+ if(!window.maplibregl){toast('MapLibre 加载失败，请检查网络后重新打开游戏');return}
+ const key=map3dKey();if(!key){toast('3D 地图需要 MapTiler API Key');return}
+ $('map3d').style.display='block';$('map').style.visibility='hidden';
+ if(!map3d){
+  map3d=new maplibregl.Map({container:'map3d',style:`https://api.maptiler.com/maps/streets-v2/style.json?key=${encodeURIComponent(key)}`,center:[139.7671,35.6812],zoom:12,pitch:62,bearing:-18, maxBounds:[[139.35,35.48],[140.05,35.90]],antialias:true});
+  map3d.addControl(new maplibregl.NavigationControl({visualizePitch:true}),'top-left');
+  map3d.on('load',()=>{
+   try{
+    map3d.addSource('terrain-dem',{type:'raster-dem',url:`https://api.maptiler.com/tiles/terrain-rgb-v2/tiles.json?key=${encodeURIComponent(key)}`,tileSize:256});
+    map3d.setTerrain({source:'terrain-dem',exaggeration:1.25});
+   }catch(e){toast('地形服务加载失败，仍可使用 3D 建筑')}
+   try{const st=map3d.getStyle(),layers=st.layers||[],building=layers.find(x=>x['source-layer']==='building'&&x.source);if(building){const label=layers.find(x=>x.type==='symbol'&&x.layout&&x.layout['text-field']);map3d.addLayer({id:'metroform-3d-buildings',source:building.source,'source-layer':'building',type:'fill-extrusion',minzoom:13,paint:{'fill-extrusion-color':'#aeb9b4','fill-extrusion-height':['coalesce',['get','render_height'],['get','height'],12],'fill-extrusion-base':['coalesce',['get','render_min_height'],0],'fill-extrusion-opacity':0.78}},label&&label.id)}}catch(e){console.warn('3D building layer unavailable',e)}
+   map3d.addSource('network',{type:'geojson',data:map3dFeatureData()});
+   map3d.addLayer({id:'metro-lines-3d',type:'line',source:'network',filter:['==',['get','kind'],'line'],paint:{'line-color':['get','color'],'line-width':5,'line-opacity':0.95,'line-blur':0.2}});
+   map3d.addLayer({id:'metro-stations-3d',type:'circle',source:'network',filter:['==',['get','kind'],'station'],paint:{'circle-radius':6,'circle-color':'#fffefa','circle-stroke-color':'#17252c','circle-stroke-width':2.5}});
+   map3d.addLayer({id:'metro-trains-3d',type:'circle',source:'network',filter:['==',['get','kind'],'train'],paint:{'circle-radius':5,'circle-color':['get','color'],'circle-stroke-color':'#fff','circle-stroke-width':2}});
+   map3dReady=true;sync3D();toast('3D 地形与建筑地图已加载');
+  });
+  map3d.on('error',e=>{if(e&&e.error)console.warn(e.error)});
+  map3d.on('click','metro-stations-3d',e=>{const id=Number(String(e.features[0].properties.id).slice(1));const st=stations.find(x=>x.id===id);if(st){selected=st.id;selectedLine=null;info(st);update()}});
+  map3d.on('click','metro-lines-3d',e=>{const id=String(e.features[0].properties.id).slice(1);const l=lines.find(x=>String(x.id)===id);if(l){selectedLine=l.id;selected=null;showLine(l);update()}});
+  map3d.on('click',e=>{const p={lat:e.lngLat.lat,lng:e.lngLat.lng};if(tool==='line'&&activeLine){if(!insideTokyo(p)){toast('只能在东京范围内建设');return}const before=stations.length;makeStation(p);if(stations.length>before){activeLine.stops.push(stations.at(-1).id);redrawLine(activeLine);update();sync3D()}}else if(tool==='station')makeStation(p);else if(tool==='move'&&selected){const st=stations.find(x=>x.id===selected);if(st&&insideTokyo(p)){st.pos=p;st.marker.setLatLng([p.lat,p.lng]);lines.forEach(redrawLine);info(st);sync3D();toast('车站位置已更新')}}});
+ }else{map3d.resize();sync3D()}
+ mapMode='3d';$('mode3d').classList.add('active');$('mode2d').classList.remove('active');setTimeout(()=>map3d&&map3d.resize(),100);
+}
+function disable3D(){mapMode='2d';$('map3d').style.display='none';$('map').style.visibility='visible';$('mode2d').classList.add('active');$('mode3d').classList.remove('active');map.invalidateSize();}
+function initMap(){
+ map=L.map('map',{zoomControl:true,preferCanvas:true,maxBounds:TOKYO_BOUNDS,maxBoundsViscosity:1,minZoom:10,maxZoom:19}).setView([35.6812,139.7671],12);
+ const key=localStorage.getItem('metroform_maptiler_key')||'';
+ if(key)setBaseMap('streets');
+ else toast('请设置 MapTiler API Key 才能加载地图');
+ map.on('click',e=>{if(tool==='move'&&selected){const s=stations.find(x=>x.id===selected);if(s&&insideTokyo(e.latlng)){s.pos={lat:e.latlng.lat,lng:e.latlng.lng};s.marker.setLatLng(e.latlng);lines.forEach(redrawLine);trains.forEach(t=>syncTrainMarker(t));info(s);toast('车站位置已更新')}else toast('请先选择车站并点击东京范围内位置')}else if(tool==='station')makeStation(e.latlng);else if(tool==='line'&&activeLine){if(!insideTokyo(e.latlng)){toast('只能在东京范围内建设');return}const before=stations.length;makeStation(e.latlng);if(stations.length>before){const s=stations[stations.length-1];activeLine.stops.push(s.id);redrawLine(activeLine);update();toast('已在线路中添加 '+s.name)}}else if(tool==='select'){selected=null;info(null);update()}});
+ mapReady=true;setTimeout(()=>map.invalidateSize(),100);
+}
+document.querySelectorAll('[data-tool]').forEach(b=>b.onclick=()=>setTool(b.dataset.tool));
+$('newLine').onclick=newLine;
+$('renameStation').onclick=()=>{const s=stations.find(x=>x.id===selected);if(!s)return;const n=prompt('输入车站名称',s.name);if(n&&n.trim()){s.name=n.trim();s.marker.bindTooltip(s.name);info(s)}};
+$('deleteStation').onclick=()=>{const s=stations.find(x=>x.id===selected);if(s&&confirm('确定删除 '+s.name+'？'))deleteStation(s)};
+$('buyTrain').onclick=()=>{
+ const l=activeLine&&activeLine.stops.length>1?activeLine:lines.find(x=>x.stops.length>1);if(!l||money<80)return;
+ const first=stations.find(s=>s.id===l.stops[0]);if(!first)return;money-=80;
+ const marker=L.circleMarker([first.pos.lat,first.pos.lng],{radius:5,color:'#fff',weight:2,fillColor:l.color,fillOpacity:1}).addTo(map);
+ trains.push({id:trains.length+1,name:'列车 '+(trains.length+1),line:l,index:0,dir:1,progress:0,cars:1,speed:.025,marker,running:true,passengers:[],capacity:40,stopTimer:0,startDelay:trains.filter(t=>t.line===l).length*(Math.max(2,+$('headway').value||6))});update();toast('列车已投入 '+l.name);
+};
+$('addCar').onclick=()=>{if(!trains.length||money<45)return;money-=45;trains[trains.length-1].cars++;update();toast('已增加一节车厢')};
+$('pauseBtn').onclick=()=>{paused=!paused;$('pauseBtn').textContent=paused?'▶ 继续':'Ⅱ 暂停'};
+document.querySelectorAll('[data-speed]').forEach(b=>b.onclick=()=>{speed=+b.dataset.speed;document.querySelectorAll('[data-speed]').forEach(x=>x.classList.toggle('active',x===b))});
+$('roadBtn').onclick=()=>setBaseMap('streets');
+$('satBtn').onclick=()=>setBaseMap('satellite');$('terrainBtn').onclick=()=>setBaseMap('terrain');$('railBtn').onclick=()=>setBaseMap('rail');
+$('settingsBtn').onclick=configureMapKey;
+$('mode2d').onclick=()=>{disable3D();toast('已切换 2D 地图')};
+$('mode3d').onclick=enable3D;
+$('centerBtn').onclick=()=>map.setView([35.6812,139.7671],12);
+$('centerBtn2').onclick=()=>map.setView([35.6812,139.7671],12);
+$('locBtn').onclick=()=>{if(!navigator.geolocation){toast('此浏览器不支持定位');return}navigator.geolocation.getCurrentPosition(p=>map.setView([p.coords.latitude,p.coords.longitude],14),()=>toast('无法取得定位，请检查浏览器权限'))};
+async function searchPlace(){
+ const q=$('placeSearch').value.trim();if(!q)return;
+ try{
+  const u='https://nominatim.openstreetmap.org/search?format=jsonv2&limit=1&q='+encodeURIComponent(q);
+  const res=await fetch(u,{headers:{'Accept':'application/json'}});const data=await res.json();
+  if(data&&data[0]){const lat=+data[0].lat,lng=+data[0].lon;if(!insideTokyo({lat,lng})){toast('搜索结果不在东京游戏范围内');return}map.setView([lat,lng],14);toast('已定位：'+data[0].display_name)}
+  else toast('找不到该地点，请换个关键词');
+ }catch(e){toast('地点搜索暂时不可用，请检查网络')}
+}
+$('searchBtn').onclick=searchPlace;$('placeSearch').addEventListener('keydown',e=>{if(e.key==='Enter')searchPlace()});
+
+function snapshot(){return {version:2,stations:stations.map(s=>({id:s.id,name:s.name,pos:s.pos,capacity:s.capacity,level:s.level,boarded:s.boarded,alighted:s.alighted,waiting:s.waiting})),lines:lines.map(l=>({id:l.id,name:l.name,color:l.color,stops:l.stops})),trains:trains.map(t=>({id:t.id,name:t.name,lineId:t.line.id,index:t.index,dir:t.dir,progress:t.progress,cars:t.cars,speed:t.speed,running:t.running,passengers:t.passengers,capacity:t.capacity,startDelay:t.startDelay||0,stopTimer:t.stopTimer||0})),money,score,delivered,elapsed,totalIncome,totalExpenses,satisfaction,serial}}
+function saveGame(){try{localStorage.setItem('metroform_save_v2',JSON.stringify(snapshot()));toast('游戏已保存到本机')}catch(e){toast('保存失败：浏览器存储空间不足')}}
+function loadGame(){const raw=localStorage.getItem('metroform_save_v2');if(!raw){toast('没有找到本机存档');return}try{restoreGame(JSON.parse(raw));toast('存档读取成功')}catch(e){toast('存档读取失败：文件格式不正确')}}
+function restoreGame(d){if(!d||!Array.isArray(d.stations)||!Array.isArray(d.lines))throw Error('bad save');stations.forEach(s=>map.removeLayer(s.marker));lines.forEach(l=>l.poly&&map.removeLayer(l.poly));trains.forEach(t=>t.marker&&map.removeLayer(t.marker));stations=[];lines=[];trains=[];serial=d.serial||0;for(const x of d.stations){const s={...x,waiting:x.waiting||[],marker:L.circleMarker([x.pos.lat,x.pos.lng],{radius:7,color:'#17252c',weight:2.5,fillColor:'#fff',fillOpacity:1}).addTo(map)};s.marker.bindTooltip(s.name);s.marker.on('click',()=>stationClick(s));stations.push(s)}for(const x of d.lines){const l={...x,poly:null};lines.push(l);redrawLine(l)}for(const x of d.trains||[]){const l=lines.find(z=>z.id===x.lineId);if(!l)continue;const s=stations.find(z=>z.id===l.stops[x.index]);if(!s)continue;const marker=L.circleMarker([s.pos.lat,s.pos.lng],{radius:5,color:'#fff',weight:2,fillColor:l.color,fillOpacity:1}).addTo(map);trains.push({...x,line:l,marker,passengers:x.passengers||[]})}money=d.money??500;score=d.score||0;delivered=d.delivered||0;elapsed=d.elapsed||0;totalIncome=d.totalIncome||0;totalExpenses=d.totalExpenses||0;satisfaction=d.satisfaction||50;activeLine=null;selected=null;selectedLine=null;info(null);update()}
+$('saveBtn').onclick=saveGame;$('loadBtn').onclick=loadGame;
+$('exportBtn').onclick=()=>{const blob=new Blob([JSON.stringify(snapshot(),null,2)],{type:'application/json'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='metroform-save.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)};
+$('importBtn').onclick=()=>{const i=document.createElement('input');i.type='file';i.accept='.json,application/json';i.onchange=()=>{const f=i.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{try{restoreGame(JSON.parse(r.result));saveGame();toast('存档导入成功')}catch(e){toast('导入失败：JSON 存档无效')}};r.readAsText(f)};i.click()};
+$('upgradeStation').onclick=()=>{const s=stations.find(x=>x.id===selected);if(!s||money<120)return;money-=120;totalExpenses+=120;s.level++;s.capacity+=60;info(s);update();toast(s.name+' 已升级至 '+s.level+' 级')};
+$('headway').addEventListener('change',()=>{if(selectedLine){const l=lines.find(x=>x.id===selectedLine);if(l)showLine(l)}});
+$('dispatchBtn').onclick=()=>{const l=selectedLine?lines.find(x=>x.id===selectedLine):null;const list=l?trains.filter(t=>t.line===l):trains;const next=list.some(t=>t.running);list.forEach(t=>t.running=!next);update();toast(next?'列车已暂停':'列车已恢复运营')};
+$('clearBtn').onclick=()=>{if(!confirm('清空所有车站、线路和列车？此操作无法撤销。'))return;stations.forEach(s=>map.removeLayer(s.marker));lines.forEach(l=>l.poly&&map.removeLayer(l.poly));trains.forEach(t=>map.removeLayer(t.marker));stations=[];lines=[];trains=[];selected=null;activeLine=null;selectedLine=null;serial=0;info(null);update();toast('网络已清空')};
+$('clearBtn').onclick=()=>{if(!confirm('清空所有车站、线路和列车？'))return;stations.forEach(s=>map.removeLayer(s.marker));lines.forEach(l=>l.poly&&map.removeLayer(l.poly));trains.forEach(t=>map.removeLayer(t.marker));stations=[];lines=[];trains=[];selected=null;activeLine=null;serial=0;info(null);update();toast('网络已清空')};
+function tick(now){
+ const dt=Math.min((now-last)/1000,.1);last=now;
+ if(!paused&&mapReady){
+  const sim=dt*speed;elapsed+=sim;spawnClock+=sim;dayClock+=sim;uiClock+=dt;
+  // Demand is generated between connected stations; routes are computed over the full multi-line graph.
+  if(spawnClock>=12){spawnClock=0;const connected=stations.filter(a=>a.capacity>a.waiting.length&&lines.some(l=>l.stops.includes(a.id)&&l.stops.length>1));if(connected.length>1){const a=connected[Math.floor(Math.random()*connected.length)],targets=connected.filter(b=>b.id!==a.id&&shortestPassengerRoute(a.id,b.id));if(targets.length){const b=targets[Math.floor(Math.random()*targets.length)],p=makePassenger(a,b);if(p)a.waiting.push(p)}}}
+  trains.forEach(t=>{if(!t.running)return;if(t.startDelay>0){t.startDelay-=sim;return}const l=t.line;if(l.stops.length<2)return;let a=stations.find(s=>s.id===l.stops[t.index]);if(!a)return;
+   if(t.stopTimer>0){t.stopTimer-=sim;return}
+   let ni=t.index+t.dir;if(ni<0||ni>=l.stops.length){t.dir*=-1;ni=t.index+t.dir}const b=stations.find(s=>s.id===l.stops[ni]);if(!b)return;
+   const metres=map.distance([a.pos.lat,a.pos.lng],[b.pos.lat,b.pos.lng]);const segmentSeconds=Math.max(5,metres/22);if(segmentOccupied(t,ni)){t.progress=Math.max(0,t.progress-sim/segmentSeconds*.35);return}t.progress+=sim/segmentSeconds;
+   if(t.progress>=1){t.index=ni;t.progress=0;t.stopTimer=2;if(t.index===0||t.index===l.stops.length-1)t.dir*=-1;
+    // Alight at the end of each planned leg; transfer passengers wait for their next line.
+    for(let k=0;k<t.passengers.length;){const p=t.passengers[k],edge=passengerNextEdge(p);if(edge&&edge.to===b.id&&edge.lineId===l.id){p.leg++;if(p.leg>=p.path.length){delivered++;score++;b.alighted++;totalIncome+=2;money+=2;satisfaction=Math.min(100,satisfaction+.05);t.passengers.splice(k,1)}else{b.waiting.push(p);t.passengers.splice(k,1)}}else k++}
+    // Board only passengers whose next Dijkstra leg matches this train's next segment.
+    for(let k=0;k<b.waiting.length&&t.passengers.length<t.cars*40;){const p=b.waiting[k];if(trainCanBoard(p,t)){t.passengers.push(p);b.waiting.splice(k,1);b.boarded++}else k++}
+   }
+   const cur=stations.find(s=>s.id===l.stops[t.index]),next=stations.find(s=>s.id===l.stops[t.index+t.dir]);if(cur&&next){const f=Math.min(1,t.progress);t.marker.setLatLng([cur.pos.lat+(next.pos.lat-cur.pos.lat)*f,cur.pos.lng+(next.pos.lng-cur.pos.lng)*f])}else if(cur)t.marker.setLatLng([cur.pos.lat,cur.pos.lng]);
+  });
+  // Simulated daily operating cost is charged from elapsed game time, not invented passenger totals.
+  if(dayClock>=1440){dayClock=0;const cost=trains.filter(t=>t.running).length*18+stations.length*2;money-=cost;totalExpenses+=cost;if(money<0)satisfaction=Math.max(0,satisfaction-3);else satisfaction=Math.min(100,satisfaction+.2)}
+  if(uiClock>=.25){uiClock=0;update()}
+ }
+ requestAnimationFrame(tick);
+}
+initMap();update();setInterval(()=>{if(stations.length||lines.length)saveGame()},60000);requestAnimationFrame(tick);
+})();
+</script></body></html>
